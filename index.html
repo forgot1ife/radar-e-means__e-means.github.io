@@ -115,6 +115,8 @@
   .new-tag{display:inline-block; font-size:0.72em; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
     color:#fff; background:var(--emablue); border-radius:4px; padding:1px 7px; margin-right:6px; vertical-align:2px;}
   p.dek-new + p.dek-authors{margin-top:12px;}
+  /* Faiss 1.16.1 release note (2026-12-05/06): its own line, below the e-means-balanced box, no tag */
+  p.dek-new.dek-release{display:table; margin:8px auto 0;}
   p.dek-authors{font-size:0.95em; color:var(--ink-2); margin:8px 0 0;}
   h2{font-size:1.5em; margin:2.6em 0 0.6em; letter-spacing:-0.005em;}
   p{margin:0 0 1.05em;}
@@ -462,7 +464,7 @@
         <details class="em-paper em-code">
           <summary>Code</summary>
           <div class="em-paper-pop em-code-pop">
-            e-means is available in faiss : <a class="em-code-link" href="https://github.com/facebookresearch/faiss/tree/main/contrib/e_means" target="_blank" rel="noopener">faiss/contrib/e_means</a>
+            e-means is available in Faiss : <a class="em-code-link" href="https://github.com/facebookresearch/faiss/tree/main/contrib/e_means" target="_blank" rel="noopener">faiss/contrib/e_means</a>
           </div>
         </details>
         <a href="https://x.com/swann_bessa/status/2120200714630594911" target="_blank" rel="noopener">Release</a>
@@ -486,6 +488,7 @@
     <p class="dek"><strong><a href="playground.html">Try e-means in your browser</a></strong></p>
     <p class="dek-links"><a href="https://arxiv.org/abs/2611.09501" target="_blank" rel="noopener">[Paper]</a> &middot; <a href="https://github.com/facebookresearch/faiss/tree/main/contrib/e_means" target="_blank" rel="noopener">[Code]</a> &middot; <a href="#citing-this-work">[Cite]</a></p>
     <p class="dek-new"><span class="new-tag">New</span> <a href="balanced.html"><strong>e-means-balanced</strong>: lightning fast balanced clustering &rarr;</a></p>
+    <p class="dek-new dek-release">Use e-means with the latest <a href="https://github.com/facebookresearch/faiss/releases/tag/v1.16.1" target="_blank" rel="noopener"><strong>Faiss&nbsp;version&nbsp;1.16.1</strong> &rarr;</a></p>
     <p class="dek-authors">Swann Bessa, Pierre-Emmanuel Mazar&eacute;, Gergely Szilvasy, Lo&iuml;c Cabannes, Hugo Touvron, David Picard, Matthijs Douze and Herv&eacute; J&eacute;gou</p>
   </div>
 </header>
