@@ -1854,10 +1854,21 @@ document.getElementById("emCopy").addEventListener("click", () => {
     function centsLerp(f, u, G) {
       var S = cents(EC, f, G);
       if (u <= 0 || f >= NE - 1) return S;
-      var T2 = cents(EC, f + 1, G);
-      for (var j = 0; j < K; j++) S[j] = [S[j][0] + (T2[j][0] - S[j][0]) * u, S[j][1] + (T2[j][1] - S[j][1]) * u];
+      var T2 = cents(EC, f + 1, G), far = SNAP * G.sd;
+      for (var j = 0; j < K; j++) {
+        // a jump longer than half the closest blob spacing happens in one update: show it as a jump, not a glide
+        if (Math.hypot(T2[j][0] - S[j][0], T2[j][1] - S[j][1]) > far) continue;
+        S[j] = [S[j][0] + (T2[j][0] - S[j][0]) * u, S[j][1] + (T2[j][1] - S[j][1]) * u];
+      }
       return S;
     }
+    // half the distance between the two closest blob centres, in data units
+    var SNAP = (function () {
+      var m = Infinity, a, b;
+      for (a = 0; a < D.blobs.length; a++) for (b = a + 1; b < D.blobs.length; b++)
+        m = Math.min(m, Math.hypot(D.blobs[a][0] - D.blobs[b][0], D.blobs[a][1] - D.blobs[b][1]));
+      return m / 2;
+    })();
     // A dashed ring around the blob (or the two blobs) a ring speaks about, and its short label above (or below, if
     // there is no room).
     function ringShape(P, rg) {
